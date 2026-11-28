@@ -3,16 +3,16 @@ Prevent picking up include/vista.h from databases/qdbm which breaks the build
 Index: configure.ac
 --- configure.ac.orig
 +++ configure.ac
-@@ -67,7 +67,7 @@ dnl locations of libs/includes if not in 'standard' pl
+@@ -67,7 +67,7 @@ dnl locations of libs/includes if not in
  dnl linux (/usr/...).  We build these up based on where X11 is, and
  dnl other things as we go along.
  EXTRA_LIBS=""
 -EXTRA_INCS=""
 +EXTRA_INCS="-I${LOCALBASE}/include"
  
- # pam currently only works on netbsd (9.2 tested) and linux
- supports_pam=no
-@@ -600,8 +600,8 @@ dnl shouldn't be modified.  It suggests that you creat
+ dnl Use Motif's advertised compiler interface when pkg-config metadata is
+ dnl available. Some Motif implementations expose dependencies such as Xft
+@@ -709,8 +709,8 @@ dnl shouldn't be modified.  It suggests
  dnl variable and presumably add those to your Makefile.am files.  We
  dnl have 192 of these currently, so... The user will just have to
  dnl deal, or modify them here directly.
