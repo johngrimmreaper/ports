@@ -62,6 +62,9 @@ AUTOMAKE_VERSION=	1.18
 
 CONFIGURE_ENV=		LDFLAGS="-L${LOCALBASE}/lib"
 
+# Enable TIOCCONS for dtterm -C on OpenBSD.
+CFLAGS +=		-DUSE_TIOCCONS
+
 # Fix build with llvm 22
 CFLAGS +=		-Wno-error=incompatible-pointer-types
 
