@@ -89,6 +89,8 @@ DTLOGIN_PATH=		/usr/bin:/bin:/usr/sbin:/sbin:${LOCALBASE}/bin:${X11BASE}/bin
 MAKE_FLAGS +=		DEF_USER_PATH="${DTLOGIN_PATH}" \
 			DEF_SYSTEM_PATH="${DTLOGIN_PATH}" \
 			XBINDIR="${X11BASE}/bin"
+# Use the installed Xservers file for both session registration and removal.
+MAKE_FLAGS +=		SESSREG="${X11BASE}/bin/sessreg -x CDE_INSTALLATION_TOP/config/Xservers"
 
 DEBUG_PACKAGES=		${BUILD_PACKAGES}
 
