@@ -74,12 +74,21 @@ CONFIGURE_ENV +=	ac_cv_path_KSH=${LOCALBASE}/bin/ksh93
 TEST_DEPENDS=		${BASE_PKGPATH}
 
 CONFIGURE_ARGS=		--with-tcl=${MODTCL_LIBDIR} \
+			--disable-dtappgather-setuid \
+			--disable-dtsession-setuid \
+			--disable-dtterm-setuid \
 			--with-utmp-file=/var/run/utmp \
 			--with-wtmp-file=/var/log/wtmp \
 			--enable-german \
 			--enable-italian \
 			--enable-french \
 			--enable-spanish
+
+# Keep dtlogin's installed search paths independent of the ports build PATH.
+DTLOGIN_PATH=		/usr/bin:/bin:/usr/sbin:/sbin:${LOCALBASE}/bin:${X11BASE}/bin
+MAKE_FLAGS +=		DEF_USER_PATH="${DTLOGIN_PATH}" \
+			DEF_SYSTEM_PATH="${DTLOGIN_PATH}" \
+			XBINDIR="${X11BASE}/bin"
 
 DEBUG_PACKAGES=		${BUILD_PACKAGES}
 
@@ -95,7 +104,6 @@ post-patch:
 
 pre-configure:
 	@${MODTCL_TCLSH_ADJ} ${WRKSRC}/programs/dtdocbook/tcl/docbook.tcl
-	@${SUBST_CMD} ${WRKSRC}/programs/dtlogin/Makefile.am
 
 # XXX keep existing resource links so pkg_add can upgrade older installations
 pre-install:
